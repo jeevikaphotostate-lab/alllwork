@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital All Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f8}
+header{
+  background:linear-gradient(90deg,#0d6efd,#0b5ed7);
+  color:#fff;padding:25px;text-align:center
+}
+header h1{margin:0}
+.topbar{
+  background:#fff;padding:10px;
+  display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.1)
+}
+.topbar input, .topbar select{
+  padding:10px;border:1px solid #ccc;
+  border-radius:6px;min-width:200px
+}
+.container{padding:15px}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px
+}
+.service{
+  background:#fff;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 3px 8px rgba(0,0,0,.12);
+  text-align:center;
+  transition:.2s
+}
+.service:hover{transform:translateY(-3px)}
+.service img{
+  width:60px;height:60px;
+  object-fit:contain;margin-bottom:8px
+}
+.service span{
+  font-size:12px;color:#777
+}
+.service a{
+  display:block;margin-top:6px;
+  color:#0d6efd;font-weight:bold;
+  text-decoration:none
+}
+footer{
+  background:#222;color:#ccc;
+  text-align:center;padding:12px;
+  font-size:13px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DIGITAL ALL SERVICE</h1>
+<p>All Digital & Government Services in One Place</p>
+</header>
+
+<!-- SEARCH + FILTER -->
+<div class="topbar">
+<input type="text" id="search" placeholder="Search service...">
+<select id="category">
+<option value="all">All Categories</option>
+<option>Aadhaar</option>
+<option>PAN</option>
+<option>Voter</option>
+<option>Health</option>
+<option>Labour</option>
+<option>Farmer</option>
+<option>Business</option>
+<option>Transport</option>
+<option>Digital</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="container">
+<div class="services" id="services"></div>
+</div>
+
+<footer>
+<p>This is a private service portal. We are not affiliated with any government authority.</p>
+</footer>
+
+<script>
+const data = [
+/* Aadhaar */
+{c:"Aadhaar",n:"Aadhaar Download",l:"https://myaadhaar.uidai.gov.in/",i:"https://img.icons8.com/color/96/aadhaar.png"},
+{c:"Aadhaar",n:"Aadhaar Update",l:"https://uidai.gov.in/",i:"https://img.icons8.com/color/96/aadhaar.png"},
+{c:"Aadhaar",n:"PVC Aadhaar Order",l:"https://myaadhaar.uidai.gov.in/",i:"https://img.icons8.com/color/96/aadhaar.png"},
+{c:"Aadhaar",n:"VID Generate",l:"https://myaadhaar.uidai.gov.in/",i:"https://img.icons8.com/color/96/aadhaar.png"},
+
+/* PAN */
+{c:"PAN",n:"New PAN Apply",l:"https://www.onlineservices.nsdl.com/",i:"https://img.icons8.com/color/96/india-pan-card.png"},
+{c:"PAN",n:"PAN Correction",l:"https://www.pan.utiitsl.com/",i:"https://img.icons8.com/color/96/india-pan-card.png"},
+{c:"PAN",n:"PAN Download",l:"https://www.incometax.gov.in/",i:"https://img.icons8.com/color/96/india-pan-card.png"},
+{c:"PAN",n:"Instant PAN",l:"https://www.incometax.gov.in/",i:"https://img.icons8.com/color/96/india-pan-card.png"},
+
+/* Voter */
+{c:"Voter",n:"Voter ID Apply",l:"https://voters.eci.gov.in/",i:"https://img.icons8.com/color/96/vote.png"},
+{c:"Voter",n:"Voter ID Correction",l:"https://voters.eci.gov.in/",i:"https://img.icons8.com/color/96/vote.png"},
+{c:"Voter",n:"Voter ID Download",l:"https://voters.eci.gov.in/",i:"https://img.icons8.com/color/96/vote.png"},
+
+/* Health */
+{c:"Health",n:"Ayushman Card",l:"https://pmjay.gov.in/",i:"https://img.icons8.com/color/96/health-card.png"},
+{c:"Health",n:"ABHA Card",l:"https://abha.abdm.gov.in/",i:"https://img.icons8.com/color/96/health-card.png"},
+{c:"Health",n:"CoWIN",l:"https://www.cowin.gov.in/",i:"https://img.icons8.com/color/96/syringe.png"},
+
+/* Labour */
+{c:"Labour",n:"e-Shram Card",l:"https://eshram.gov.in/",i:"https://img.icons8.com/color/96/construction-worker.png"},
+{c:"Labour",n:"Labour Card",l:"https://labour.gov.in/",i:"https://img.icons8.com/color/96/construction-worker.png"},
+
+/* Farmer */
+{c:"Farmer",n:"PM Kisan",l:"https://pmkisan.gov.in/",i:"https://img.icons8.com/color/96/farmer.png"},
+{c:"Farmer",n:"Crop Insurance",l:"https://pmfby.gov.in/",i:"https://img.icons8.com/color/96/farmer.png"},
+
+/* Business */
+{c:"Business",n:"GST Portal",l:"https://www.gst.gov.in/",i:"https://img.icons8.com/color/96/business.png"},
+{c:"Business",n:"MSME Udyam",l:"https://udyamregistration.gov.in/",i:"https://img.icons8.com/color/96/business.png"},
+
+/* Transport */
+{c:"Transport",n:"Driving Licence",l:"https://parivahan.gov.in/",i:"https://img.icons8.com/color/96/driving-license.png"},
+{c:"Transport",n:"RC Download",l:"https://parivahan.gov.in/",i:"https://img.icons8.com/color/96/driving-license.png"},
+{c:"Transport",n:"Challan Check",l:"https://echallan.parivahan.gov.in/",i:"https://img.icons8.com/color/96/driving-license.png"},
+
+/* Digital */
+{c:"Digital",n:"CSC Portal",l:"https://digitalseva.csc.gov.in/",i:"https://img.icons8.com/color/96/cloud.png"},
+{c:"Digital",n:"DigiLocker",l:"https://www.digilocker.gov.in/",i:"https://img.icons8.com/color/96/lock.png"},
+{c:"Digital",n:"UMANG",l:"https://www.umang.gov.in/",i:"https://img.icons8.com/color/96/mobile.png"},
+{c:"Digital",n:"Cyber Crime Report",l:"https://cybercrime.gov.in/",i:"https://img.icons8.com/color/96/hacker.png"},
+
+/* Other */
+{c:"Other",n:"Passport Apply",l:"https://www.passportindia.gov.in/",i:"https://img.icons8.com/color/96/passport.png"},
+{c:"Other",n:"Ration Card",l:"https://nfsa.gov.in/",i:"https://img.icons8.com/color/96/ration-card.png"},
+{c:"Other",n:"RTI Online",l:"https://rtionline.gov.in/",i:"https://img.icons8.com/color/96/document.png"},
+{c:"Other",n:"MyGov",l:"https://www.mygov.in/",i:"https://img.icons8.com/color/96/india.png"}
+];
+
+// RENDER
+const box=document.getElementById("services");
+function render(){
+  const q=search.value.toLowerCase();
+  const cat=category.value;
+  box.innerHTML="";
+  data.filter(s=>
+    (cat==="all"||s.c===cat)&&
+    s.n.toLowerCase().includes(q)
+  ).forEach(s=>{
+    box.innerHTML+=`
+    <div class="service">
+      <img src="${s.i}">
+      <span>${s.c}</span>
+      <a href="${s.l}" target="_blank">${s.n}</a>
+    </div>`;
+  });
+}
+render();
+search.oninput=render;
+category.onchange=render;
+</script>
+
+</body>
+</html>
